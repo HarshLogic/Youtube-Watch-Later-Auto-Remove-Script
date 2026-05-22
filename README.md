@@ -96,7 +96,7 @@ Then click the **Console** tab.
     console.log("Starting Watch Later cleanup...");
     
     while (true) {
-        // Find the three-dot menu button for the first video
+        // three-dot menu button for the first video
         const menuButton = document.querySelector(
             '#primary ytd-playlist-video-renderer yt-icon-button.dropdown-trigger'
         );
@@ -112,7 +112,7 @@ Then click the **Console** tab.
         // Wait for menu to load
         await new Promise(resolve => setTimeout(resolve, 250));
         
-        // Find menu items
+        // menu items
         const menuItems = document.querySelectorAll(
             'tp-yt-iron-dropdown [role="menuitem"], ytd-menu-service-item-renderer'
         );
