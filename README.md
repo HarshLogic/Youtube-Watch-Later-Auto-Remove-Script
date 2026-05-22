@@ -165,7 +165,7 @@ Ctrl + R
 ```text
 Ctrl + C
 ```
-
+Make sure their YouTube interface language is set to English before running it.
 ---
 
 ## 💡 Tips for Large Playlists
