@@ -92,50 +92,48 @@ Then click the **Console** tab.
 ### Step 4: Paste and Run This Script
 
 ```javascript
-(async () => {
-    console.log("Starting Watch Later cleanup...");
-    
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+(async function clearWatchLater() {
+    let removed = 0;
+
+    console.log("Cleaning Watch Later...");
+
     while (true) {
-        // three-dot menu button for the first video
-        const menuButton = document.querySelector(
+        const btn = document.querySelector(
             '#primary ytd-playlist-video-renderer yt-icon-button.dropdown-trigger'
         );
-        
-        if (!menuButton) {
-            console.log("No more videos found or playlist is empty!");
+
+        if (!btn) {
+            console.log(`Done! Removed ${removed} videos.`);
             break;
         }
-        
-        // Open menu
-        menuButton.click();
-        
-        // Wait for menu to load
-        await new Promise(resolve => setTimeout(resolve, 250));
-        
-        // menu items
-        const menuItems = document.querySelectorAll(
+
+        btn.click();
+        await sleep(300);
+
+        const items = document.querySelectorAll(
             'tp-yt-iron-dropdown [role="menuitem"], ytd-menu-service-item-renderer'
         );
-        
-        let clicked = false;
-        
-        for (const item of menuItems) {
-            const text = item.textContent.trim();
-            
-            if (text.includes("Remove from")) {
+
+        let found = false;
+
+        for (const item of items) {
+            if (item.textContent.includes("Remove from")) {
                 item.click();
-                clicked = true;
+                removed++;
+                found = true;
+                console.log(`Removed: ${removed}`);
                 break;
             }
         }
-        
-        if (!clicked) {
-            console.log("Remove button not found. Scrolling...");
+
+        if (!found) {
+            console.log("Remove option not found, scrolling...");
             window.scrollBy(0, 100);
         }
-        
-        // Wait before next deletion
-        await new Promise(resolve => setTimeout(resolve, 400));
+
+        await sleep(500);
     }
 })();
 ```
